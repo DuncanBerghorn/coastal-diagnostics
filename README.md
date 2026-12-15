@@ -1,5 +1,7 @@
 # Coastal Diagnostics
 
+[![Desktop tests](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml) · [Release notes](CHANGELOG.md) · [Packages and checksums](https://github.com/DuncanBerghorn/coastal-diagnostics/releases/tag/v4.1.0)
+
 I built Coastal Diagnostics to keep the first scan, my troubleshooting notes and the retest together in one support ticket. When someone says their computer is slow and they can’t print, I want a record of what changed for each problem.
 
 [Try a case in your browser](https://duncan.coastalritechhelp.com/demo) · [Desktop downloads](https://duncan.coastalritechhelp.com/#diagnostics) · [Sample report](https://duncan.coastalritechhelp.com/sample-report.pdf)
@@ -28,6 +30,21 @@ Each scan stores a timestamp and a snapshot of the readings. Creating a ticket f
 
 ![Example support ticket with its baseline scan, progress notes and retest control](ticket.png)
 
+## How a scan becomes a ticket
+
+```mermaid
+flowchart LR
+    OS[Platform readings] --> Rules[15 checks]
+    Rules --> Scan[Timestamped scan]
+    Scan -->|Baseline| Ticket[Ticket and notes]
+    Scan -->|Later scan| Compare[Retest]
+    Ticket --> Compare
+    Ticket --> Store[In-memory SQLite]
+    Store --> Win[Windows DPAPI]
+    Store --> Other[Linux and macOS encrypted vault]
+    Compare --> PDF[Unencrypted PDF export]
+```
+
 ## What runs where
 
 Both desktop editions use Python 3.12, PySide6, SQLite and ReportLab. The five screens share the same workflow. Each edition has 15 checks.
@@ -36,7 +53,7 @@ Both desktop editions use Python 3.12, PySide6, SQLite and ReportLab. The five s
 | --- | --- |
 | [Windows](windows/) | Live scan and 36 unit tests. Includes update history, Windows events and drive readings where supported. Service actions require confirmation. |
 | [Linux](unix/) | Six tests and a live Ubuntu 24.04 run under WSL2. Of 15 checks, 13 returned values. Both printing checks were unavailable without a local CUPS service. |
-| [macOS preview](unix/) | Apple silicon package. I checked dependencies and exercised the parsing logic with simulated data. Native launch and live hardware readings still need Mac testing. |
+| [macOS preview](unix/) | Six tests on a macOS GitHub runner, including a parser test with simulated readings. The Apple silicon package still needs installation and live hardware testing on a physical Mac. |
 
 ## Run the source
 
