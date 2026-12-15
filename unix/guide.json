@@ -1,0 +1,137 @@
+[
+  {
+    "Key": "diskFreePercent",
+    "Group": "Performance",
+    "Check": "Data volume free",
+    "Rule": "Below 15% free",
+    "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+    "Verify": "Recheck free space and repeat the slow task.",
+    "Action": "Review storage usage with the user. Confirm what can be archived before removing anything."
+  },
+  {
+    "Key": "memoryFreePercent",
+    "Group": "Performance",
+    "Check": "Available memory",
+    "Rule": "Below 10% free",
+    "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+    "Verify": "Repeat the workload and check responsiveness.",
+    "Action": "Watch memory use in Task Manager while the user repeats the slow task."
+  },
+  {
+    "Key": "uptimeDays",
+    "Group": "Performance",
+    "Check": "Uptime",
+    "Rule": "14 days or more",
+    "Context": "Long uptime alone is not a fault. Ask whether the device normally sleeps between shifts.",
+    "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+    "Action": "Ask whether work is saved and whether a scheduled restart is appropriate."
+  },
+  {
+    "Key": "spoolerRunning",
+    "Group": "Printing",
+    "Check": "CUPS scheduler",
+    "Rule": "Service stopped",
+    "Context": "The print spooler may start on demand. A missing local CUPS socket can mean printing is not installed.",
+    "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+    "Action": "Confirm this device should print. Check the service state and any applicable policy before considering a restart."
+  },
+  {
+    "Key": "adapterUp",
+    "Group": "Connectivity",
+    "Check": "Network interface",
+    "Rule": "No active interface",
+    "Context": "An active network interface can be virtual and does not guarantee internet access.",
+    "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+    "Action": "Confirm whether Wi-Fi, Ethernet or a virtual connection is expected. Check that connection first."
+  },
+  {
+    "Key": "cpuPercent",
+    "Group": "Performance",
+    "Check": "CPU load",
+    "Rule": "90% or higher",
+    "Context": "This is a short sample averaged across processors. A spike can be normal.",
+    "Verify": "Repeat the task and compare responsiveness over time.",
+    "Action": "Observe CPU load during the reported issue and identify sustained demand in Task Manager."
+  },
+  {
+    "Key": "defaultRoute",
+    "Group": "Connectivity",
+    "Check": "Default route",
+    "Rule": "No default route",
+    "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+    "Verify": "Confirm the expected route and retry the original service.",
+    "Action": "Check the expected network and VPN connection before interpreting routing configuration."
+  },
+  {
+    "Key": "dnsConfigured",
+    "Group": "Connectivity",
+    "Check": "DNS servers",
+    "Rule": "No DNS address in resolver settings",
+    "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+    "Verify": "Check the intended application by name and confirm normal access.",
+    "Action": "Review DNS configuration for the intended connection. Confirm whether a VPN is required."
+  },
+  {
+    "Key": "batteryCapacity",
+    "Group": "Hardware",
+    "Check": "Battery capacity",
+    "Rule": "Below 80% of design",
+    "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+    "Verify": "Compare observed battery life with normal usage.",
+    "Action": "Ask about actual runtime on battery and review the manufacturer battery report."
+  },
+  {
+    "Key": "swapPercent",
+    "Group": "Performance",
+    "Check": "Swap used",
+    "Rule": "80% or higher",
+    "Context": "Swap can stay in use after a workload ends. Devices without allocated swap may show Unavailable.",
+    "Action": "Check memory pressure during the slow task. Save work before closing unused applications.",
+    "Verify": "Repeat the task and compare memory use and responsiveness."
+  },
+  {
+    "Key": "batteryCharge",
+    "Group": "Hardware",
+    "Check": "Battery charge",
+    "Rule": "Below 15%",
+    "Context": "Current charge is separate from the maximum battery capacity. Desktops may have no battery.",
+    "Action": "Check the power source in Scan details and connect an appropriate charger.",
+    "Verify": "Confirm that charge increases."
+  },
+  {
+    "Key": "volumeWritable",
+    "Group": "Storage",
+    "Check": "Data volume mode",
+    "Rule": "Read-only mount",
+    "Context": "A writable mount can still restrict specific users or files. This check does not write a test file.",
+    "Action": "Confirm the expected mount mode and backup status before investigating a read-only volume.",
+    "Verify": "Verify that the user can save their work in the intended location."
+  },
+  {
+    "Key": "queuedJobs",
+    "Group": "Printing",
+    "Check": "Print queue",
+    "Rule": "Five or more jobs",
+    "Context": "Counts pending jobs on the local scheduler. Queue details are discarded. A busy queue may still be moving.",
+    "Verify": "Confirm the requested page printed.",
+    "Action": "Confirm the expected printer and whether the queue is moving."
+  },
+  {
+    "Key": "recentReports",
+    "Group": "System",
+    "Check": "Recent reports",
+    "Rule": "One or more in 7 days",
+    "Context": "Counts available REPORTS by modification time. Reports can be unrelated to a crash. Only a count is retained.",
+    "Action": "Check the report times against the reported symptoms before changing settings.",
+    "Verify": "Reproduce the task and check for a new matching report."
+  },
+  {
+    "Key": "osVersion",
+    "Group": "System",
+    "Check": "SYSTEMVERSION",
+    "Rule": "Reference only",
+    "Context": "A version number alone cannot establish patch status.",
+    "Action": "Compare with the supported releases for this device.",
+    "Verify": "Check the installed version after updating."
+  }
+]
