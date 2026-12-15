@@ -1,0 +1,830 @@
+[
+  {
+    "title": "Printing & slow PC",
+    "checks": [
+      {
+        "Key": "diskFreePercent",
+        "Group": "Performance",
+        "Check": "System disk free",
+        "Value": "8%",
+        "Status": "Review",
+        "Rule": "Below 15% free",
+        "NextStep": "Review storage usage with the user. Confirm what can be archived before removing anything.",
+        "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+        "Verify": "Recheck free space and repeat the slow task.",
+        "Reading": 8
+      },
+      {
+        "Key": "memoryFreePercent",
+        "Group": "Performance",
+        "Check": "Physical memory free",
+        "Value": "42%",
+        "Status": "OK",
+        "Rule": "Below 10% free",
+        "NextStep": "Repeat the workload and check responsiveness.",
+        "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+        "Verify": "Repeat the workload and check responsiveness.",
+        "Reading": 42
+      },
+      {
+        "Key": "uptimeDays",
+        "Group": "Performance",
+        "Check": "Uptime",
+        "Value": "4 days",
+        "Status": "OK",
+        "Rule": "14 days or more",
+        "NextStep": "Confirm the last full restart and ask whether symptoms persist.",
+        "Context": "Long uptime alone is not a fault. Fast startup can also affect reported uptime.",
+        "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+        "Reading": 4
+      },
+      {
+        "Key": "spoolerRunning",
+        "Group": "Printing",
+        "Check": "Print spooler",
+        "Value": "Stopped",
+        "Status": "Review",
+        "Rule": "Service stopped",
+        "NextStep": "Confirm this device should print. Check the service state and any applicable policy before considering a restart.",
+        "Context": "A stopped spooler can block local printing. Some devices intentionally disable it.",
+        "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+        "Reading": false
+      },
+      {
+        "Key": "adapterUp",
+        "Group": "Connectivity",
+        "Check": "Physical link",
+        "Value": "Up",
+        "Status": "OK",
+        "Rule": "No physical link up",
+        "NextStep": "Confirm the expected interface has a link, then retry the affected application.",
+        "Context": "An active adapter does not guarantee internet access. A VM may have no physical adapter.",
+        "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+        "Reading": true
+      },
+      {
+        "Key": "cpuPercent",
+        "Group": "Performance",
+        "Check": "CPU load",
+        "Value": "24%",
+        "Status": "OK",
+        "Rule": "90% or higher",
+        "NextStep": "Repeat the task and compare responsiveness over time.",
+        "Context": "This is a short sample averaged across processors. A spike can be normal.",
+        "Verify": "Repeat the task and compare responsiveness over time.",
+        "Reading": 24
+      },
+      {
+        "Key": "defaultRoute",
+        "Group": "Connectivity",
+        "Check": "Default route",
+        "Value": "Present",
+        "Status": "OK",
+        "Rule": "No default route",
+        "NextStep": "Confirm the expected route and retry the original service.",
+        "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+        "Verify": "Confirm the expected route and retry the original service.",
+        "Reading": true
+      },
+      {
+        "Key": "dnsConfigured",
+        "Group": "Connectivity",
+        "Check": "DNS servers",
+        "Value": "Configured",
+        "Status": "OK",
+        "Rule": "No server address reported across active adapters",
+        "NextStep": "Check the intended application by name and confirm normal access.",
+        "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+        "Verify": "Check the intended application by name and confirm normal access.",
+        "Reading": true
+      },
+      {
+        "Key": "batteryCapacity",
+        "Group": "Hardware",
+        "Check": "Battery capacity",
+        "Value": "93%",
+        "Status": "OK",
+        "Rule": "Below 80% of design",
+        "NextStep": "Compare observed battery life with normal usage.",
+        "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+        "Verify": "Compare observed battery life with normal usage.",
+        "Reading": 93
+      },
+      {
+        "Key": "lastUpdateSucceeded",
+        "Group": "Windows",
+        "Check": "Last update result",
+        "Value": "Succeeded",
+        "Status": "OK",
+        "Rule": "Installation incomplete",
+        "NextStep": "Confirm the relevant update completed successfully.",
+        "Context": "Latest installation in up to 50 local history entries. A successful installation does not establish that Windows is fully patched.",
+        "Verify": "Confirm the relevant update completed successfully.",
+        "Reading": true
+      },
+      {
+        "Key": "restartPending",
+        "Group": "Windows",
+        "Check": "Restart pending",
+        "Value": "No",
+        "Status": "OK",
+        "Rule": "Update restart requested",
+        "NextStep": "Repeat the check after the approved restart.",
+        "Context": "Windows Update can request a restart. Other installers may track restarts separately.",
+        "Verify": "Repeat the check after the approved restart.",
+        "Reading": false
+      },
+      {
+        "Key": "drivesHealthy",
+        "Group": "Hardware",
+        "Check": "Drive health",
+        "Value": "Healthy",
+        "Status": "OK",
+        "Rule": "Warning or unhealthy",
+        "NextStep": "Confirm the individual drive status with an approved storage tool.",
+        "Context": "Summarizes physical disk health reported by Windows. This does not guarantee a drive will keep working.",
+        "Verify": "Confirm the individual drive status with an approved storage tool.",
+        "Reading": true
+      },
+      {
+        "Key": "queuedJobs",
+        "Group": "Printing",
+        "Check": "Print queue",
+        "Value": "7 jobs",
+        "Status": "Review",
+        "Rule": "Five or more jobs",
+        "NextStep": "Confirm the expected printer and whether the queue is moving.",
+        "Context": "Aggregate number of jobs. A busy queue is not necessarily stuck. Job names and contents are never read.",
+        "Verify": "Confirm the requested page printed.",
+        "Reading": 7
+      },
+      {
+        "Key": "unexpectedShutdowns",
+        "Group": "Windows",
+        "Check": "Unexpected shutdowns",
+        "Value": "0 / 7d",
+        "Status": "OK",
+        "Rule": "One or more in 7 days",
+        "NextStep": "Check for new occurrences after normal use.",
+        "Context": "Count of EventLog 6008 entries in the last seven days of the available System log. The count does not identify a cause.",
+        "Verify": "Check for new occurrences after normal use.",
+        "Reading": 0
+      },
+      {
+        "Key": "osBuild",
+        "Group": "Windows",
+        "Check": "Windows build",
+        "Value": "26100",
+        "Status": "Info",
+        "Rule": "Reference only",
+        "NextStep": "Match the build with your approved version list.",
+        "Context": "Operating system build number from Windows. No device identifiers are included.",
+        "Verify": "Match the build with your approved version list.",
+        "Reading": 26100
+      }
+    ],
+    "details": {
+      "cpu": "Sample 6-core processor",
+      "cores": 6,
+      "threads": 12,
+      "ram": 16,
+      "disks": [
+        [
+          476,
+          "Healthy",
+          37
+        ]
+      ],
+      "startup": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "diskEvents": 0,
+      "appEvents": 0,
+      "slowStarts": 0
+    }
+  },
+  {
+    "title": "Connection dropped",
+    "checks": [
+      {
+        "Key": "diskFreePercent",
+        "Group": "Performance",
+        "Check": "System disk free",
+        "Value": "61%",
+        "Status": "OK",
+        "Rule": "Below 15% free",
+        "NextStep": "Recheck free space and repeat the slow task.",
+        "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+        "Verify": "Recheck free space and repeat the slow task.",
+        "Reading": 61
+      },
+      {
+        "Key": "memoryFreePercent",
+        "Group": "Performance",
+        "Check": "Physical memory free",
+        "Value": "38%",
+        "Status": "OK",
+        "Rule": "Below 10% free",
+        "NextStep": "Repeat the workload and check responsiveness.",
+        "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+        "Verify": "Repeat the workload and check responsiveness.",
+        "Reading": 38
+      },
+      {
+        "Key": "uptimeDays",
+        "Group": "Performance",
+        "Check": "Uptime",
+        "Value": "2 days",
+        "Status": "OK",
+        "Rule": "14 days or more",
+        "NextStep": "Confirm the last full restart and ask whether symptoms persist.",
+        "Context": "Long uptime alone is not a fault. Fast startup can also affect reported uptime.",
+        "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+        "Reading": 2
+      },
+      {
+        "Key": "spoolerRunning",
+        "Group": "Printing",
+        "Check": "Print spooler",
+        "Value": "Running",
+        "Status": "OK",
+        "Rule": "Service stopped",
+        "NextStep": "Print a test page and confirm the original document reaches the intended printer.",
+        "Context": "A stopped spooler can block local printing. Some devices intentionally disable it.",
+        "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+        "Reading": true
+      },
+      {
+        "Key": "adapterUp",
+        "Group": "Connectivity",
+        "Check": "Physical link",
+        "Value": "Down",
+        "Status": "Review",
+        "Rule": "No physical link up",
+        "NextStep": "Confirm whether Wi-Fi, Ethernet or a virtual connection is expected. Check that connection first.",
+        "Context": "An active adapter does not guarantee internet access. A VM may have no physical adapter.",
+        "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+        "Reading": false
+      },
+      {
+        "Key": "cpuPercent",
+        "Group": "Performance",
+        "Check": "CPU load",
+        "Value": "14%",
+        "Status": "OK",
+        "Rule": "90% or higher",
+        "NextStep": "Repeat the task and compare responsiveness over time.",
+        "Context": "This is a short sample averaged across processors. A spike can be normal.",
+        "Verify": "Repeat the task and compare responsiveness over time.",
+        "Reading": 14
+      },
+      {
+        "Key": "defaultRoute",
+        "Group": "Connectivity",
+        "Check": "Default route",
+        "Value": "Absent",
+        "Status": "Review",
+        "Rule": "No default route",
+        "NextStep": "Check the expected network and VPN connection before interpreting routing configuration.",
+        "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+        "Verify": "Confirm the expected route and retry the original service.",
+        "Reading": false
+      },
+      {
+        "Key": "dnsConfigured",
+        "Group": "Connectivity",
+        "Check": "DNS servers",
+        "Value": "Unavailable",
+        "Status": "Unknown",
+        "Rule": "No server address reported across active adapters",
+        "NextStep": "No trustworthy reading. Confirm manually or repeat the check with access to the relevant Windows provider.",
+        "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+        "Verify": "Check the intended application by name and confirm normal access.",
+        "Reading": null
+      },
+      {
+        "Key": "batteryCapacity",
+        "Group": "Hardware",
+        "Check": "Battery capacity",
+        "Value": "93%",
+        "Status": "OK",
+        "Rule": "Below 80% of design",
+        "NextStep": "Compare observed battery life with normal usage.",
+        "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+        "Verify": "Compare observed battery life with normal usage.",
+        "Reading": 93
+      },
+      {
+        "Key": "lastUpdateSucceeded",
+        "Group": "Windows",
+        "Check": "Last update result",
+        "Value": "Succeeded",
+        "Status": "OK",
+        "Rule": "Installation incomplete",
+        "NextStep": "Confirm the relevant update completed successfully.",
+        "Context": "Latest installation in up to 50 local history entries. A successful installation does not establish that Windows is fully patched.",
+        "Verify": "Confirm the relevant update completed successfully.",
+        "Reading": true
+      },
+      {
+        "Key": "restartPending",
+        "Group": "Windows",
+        "Check": "Restart pending",
+        "Value": "No",
+        "Status": "OK",
+        "Rule": "Update restart requested",
+        "NextStep": "Repeat the check after the approved restart.",
+        "Context": "Windows Update can request a restart. Other installers may track restarts separately.",
+        "Verify": "Repeat the check after the approved restart.",
+        "Reading": false
+      },
+      {
+        "Key": "drivesHealthy",
+        "Group": "Hardware",
+        "Check": "Drive health",
+        "Value": "Healthy",
+        "Status": "OK",
+        "Rule": "Warning or unhealthy",
+        "NextStep": "Confirm the individual drive status with an approved storage tool.",
+        "Context": "Summarizes physical disk health reported by Windows. This does not guarantee a drive will keep working.",
+        "Verify": "Confirm the individual drive status with an approved storage tool.",
+        "Reading": true
+      },
+      {
+        "Key": "queuedJobs",
+        "Group": "Printing",
+        "Check": "Print queue",
+        "Value": "0 jobs",
+        "Status": "OK",
+        "Rule": "Five or more jobs",
+        "NextStep": "Confirm the requested page printed.",
+        "Context": "Aggregate number of jobs. A busy queue is not necessarily stuck. Job names and contents are never read.",
+        "Verify": "Confirm the requested page printed.",
+        "Reading": 0
+      },
+      {
+        "Key": "unexpectedShutdowns",
+        "Group": "Windows",
+        "Check": "Unexpected shutdowns",
+        "Value": "0 / 7d",
+        "Status": "OK",
+        "Rule": "One or more in 7 days",
+        "NextStep": "Check for new occurrences after normal use.",
+        "Context": "Count of EventLog 6008 entries in the last seven days of the available System log. The count does not identify a cause.",
+        "Verify": "Check for new occurrences after normal use.",
+        "Reading": 0
+      },
+      {
+        "Key": "osBuild",
+        "Group": "Windows",
+        "Check": "Windows build",
+        "Value": "26100",
+        "Status": "Info",
+        "Rule": "Reference only",
+        "NextStep": "Match the build with your approved version list.",
+        "Context": "Operating system build number from Windows. No device identifiers are included.",
+        "Verify": "Match the build with your approved version list.",
+        "Reading": 26100
+      }
+    ],
+    "details": {
+      "cpu": "Sample 6-core processor",
+      "cores": 6,
+      "threads": 12,
+      "ram": 16,
+      "disks": [
+        [
+          476,
+          "Healthy",
+          35
+        ]
+      ],
+      "startup": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "diskEvents": 0,
+      "appEvents": 0,
+      "slowStarts": 0
+    }
+  },
+  {
+    "title": "Slow applications",
+    "checks": [
+      {
+        "Key": "diskFreePercent",
+        "Group": "Performance",
+        "Check": "System disk free",
+        "Value": "29%",
+        "Status": "OK",
+        "Rule": "Below 15% free",
+        "NextStep": "Recheck free space and repeat the slow task.",
+        "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+        "Verify": "Recheck free space and repeat the slow task.",
+        "Reading": 29
+      },
+      {
+        "Key": "memoryFreePercent",
+        "Group": "Performance",
+        "Check": "Physical memory free",
+        "Value": "6%",
+        "Status": "Review",
+        "Rule": "Below 10% free",
+        "NextStep": "Watch memory use in Task Manager while the user repeats the slow task.",
+        "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+        "Verify": "Repeat the workload and check responsiveness.",
+        "Reading": 6
+      },
+      {
+        "Key": "uptimeDays",
+        "Group": "Performance",
+        "Check": "Uptime",
+        "Value": "19 days",
+        "Status": "Review",
+        "Rule": "14 days or more",
+        "NextStep": "Ask whether work is saved and whether a scheduled restart is appropriate.",
+        "Context": "Long uptime alone is not a fault. Fast startup can also affect reported uptime.",
+        "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+        "Reading": 19
+      },
+      {
+        "Key": "spoolerRunning",
+        "Group": "Printing",
+        "Check": "Print spooler",
+        "Value": "Running",
+        "Status": "OK",
+        "Rule": "Service stopped",
+        "NextStep": "Print a test page and confirm the original document reaches the intended printer.",
+        "Context": "A stopped spooler can block local printing. Some devices intentionally disable it.",
+        "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+        "Reading": true
+      },
+      {
+        "Key": "adapterUp",
+        "Group": "Connectivity",
+        "Check": "Physical link",
+        "Value": "Up",
+        "Status": "OK",
+        "Rule": "No physical link up",
+        "NextStep": "Confirm the expected interface has a link, then retry the affected application.",
+        "Context": "An active adapter does not guarantee internet access. A VM may have no physical adapter.",
+        "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+        "Reading": true
+      },
+      {
+        "Key": "cpuPercent",
+        "Group": "Performance",
+        "Check": "CPU load",
+        "Value": "94%",
+        "Status": "Review",
+        "Rule": "90% or higher",
+        "NextStep": "Observe CPU load during the reported issue and identify sustained demand in Task Manager.",
+        "Context": "This is a short sample averaged across processors. A spike can be normal.",
+        "Verify": "Repeat the task and compare responsiveness over time.",
+        "Reading": 94
+      },
+      {
+        "Key": "defaultRoute",
+        "Group": "Connectivity",
+        "Check": "Default route",
+        "Value": "Present",
+        "Status": "OK",
+        "Rule": "No default route",
+        "NextStep": "Confirm the expected route and retry the original service.",
+        "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+        "Verify": "Confirm the expected route and retry the original service.",
+        "Reading": true
+      },
+      {
+        "Key": "dnsConfigured",
+        "Group": "Connectivity",
+        "Check": "DNS servers",
+        "Value": "Configured",
+        "Status": "OK",
+        "Rule": "No server address reported across active adapters",
+        "NextStep": "Check the intended application by name and confirm normal access.",
+        "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+        "Verify": "Check the intended application by name and confirm normal access.",
+        "Reading": true
+      },
+      {
+        "Key": "batteryCapacity",
+        "Group": "Hardware",
+        "Check": "Battery capacity",
+        "Value": "72%",
+        "Status": "Review",
+        "Rule": "Below 80% of design",
+        "NextStep": "Ask about actual runtime on battery and review the manufacturer battery report.",
+        "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+        "Verify": "Compare observed battery life with normal usage.",
+        "Reading": 72
+      },
+      {
+        "Key": "lastUpdateSucceeded",
+        "Group": "Windows",
+        "Check": "Last update result",
+        "Value": "Incomplete",
+        "Status": "Review",
+        "Rule": "Installation incomplete",
+        "NextStep": "Review the update result and its date in Windows Update history.",
+        "Context": "Latest installation in up to 50 local history entries. A successful installation does not establish that Windows is fully patched.",
+        "Verify": "Confirm the relevant update completed successfully.",
+        "Reading": false
+      },
+      {
+        "Key": "restartPending",
+        "Group": "Windows",
+        "Check": "Restart pending",
+        "Value": "Yes",
+        "Status": "Review",
+        "Rule": "Update restart requested",
+        "NextStep": "Confirm users have saved their work and agree on an appropriate maintenance window.",
+        "Context": "Windows Update can request a restart. Other installers may track restarts separately.",
+        "Verify": "Repeat the check after the approved restart.",
+        "Reading": true
+      },
+      {
+        "Key": "drivesHealthy",
+        "Group": "Hardware",
+        "Check": "Drive health",
+        "Value": "Healthy",
+        "Status": "OK",
+        "Rule": "Warning or unhealthy",
+        "NextStep": "Confirm the individual drive status with an approved storage tool.",
+        "Context": "Summarizes physical disk health reported by Windows. This does not guarantee a drive will keep working.",
+        "Verify": "Confirm the individual drive status with an approved storage tool.",
+        "Reading": true
+      },
+      {
+        "Key": "queuedJobs",
+        "Group": "Printing",
+        "Check": "Print queue",
+        "Value": "0 jobs",
+        "Status": "OK",
+        "Rule": "Five or more jobs",
+        "NextStep": "Confirm the requested page printed.",
+        "Context": "Aggregate number of jobs. A busy queue is not necessarily stuck. Job names and contents are never read.",
+        "Verify": "Confirm the requested page printed.",
+        "Reading": 0
+      },
+      {
+        "Key": "unexpectedShutdowns",
+        "Group": "Windows",
+        "Check": "Unexpected shutdowns",
+        "Value": "2 / 7d",
+        "Status": "Review",
+        "Rule": "One or more in 7 days",
+        "NextStep": "Ask about power interruptions and correlate incident times with the reported symptoms.",
+        "Context": "Count of EventLog 6008 entries in the last seven days of the available System log. The count does not identify a cause.",
+        "Verify": "Check for new occurrences after normal use.",
+        "Reading": 2
+      },
+      {
+        "Key": "osBuild",
+        "Group": "Windows",
+        "Check": "Windows build",
+        "Value": "26100",
+        "Status": "Info",
+        "Rule": "Reference only",
+        "NextStep": "Match the build with your approved version list.",
+        "Context": "Operating system build number from Windows. No device identifiers are included.",
+        "Verify": "Match the build with your approved version list.",
+        "Reading": 26100
+      }
+    ],
+    "details": {
+      "cpu": "Sample 6-core processor",
+      "cores": 6,
+      "threads": 12,
+      "ram": 16,
+      "disks": [
+        [
+          476,
+          "Healthy",
+          43
+        ]
+      ],
+      "startup": [
+        3,
+        9,
+        0,
+        1
+      ],
+      "diskEvents": 0,
+      "appEvents": 3,
+      "slowStarts": 4
+    }
+  },
+  {
+    "title": "Printing follow-up",
+    "checks": [
+      {
+        "Key": "diskFreePercent",
+        "Group": "Performance",
+        "Check": "System disk free",
+        "Value": "31%",
+        "Status": "OK",
+        "Rule": "Below 15% free",
+        "NextStep": "Recheck free space and repeat the slow task.",
+        "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+        "Verify": "Recheck free space and repeat the slow task.",
+        "Reading": 31
+      },
+      {
+        "Key": "memoryFreePercent",
+        "Group": "Performance",
+        "Check": "Physical memory free",
+        "Value": "40%",
+        "Status": "OK",
+        "Rule": "Below 10% free",
+        "NextStep": "Repeat the workload and check responsiveness.",
+        "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+        "Verify": "Repeat the workload and check responsiveness.",
+        "Reading": 40
+      },
+      {
+        "Key": "uptimeDays",
+        "Group": "Performance",
+        "Check": "Uptime",
+        "Value": "4 days",
+        "Status": "OK",
+        "Rule": "14 days or more",
+        "NextStep": "Confirm the last full restart and ask whether symptoms persist.",
+        "Context": "Long uptime alone is not a fault. Fast startup can also affect reported uptime.",
+        "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+        "Reading": 4
+      },
+      {
+        "Key": "spoolerRunning",
+        "Group": "Printing",
+        "Check": "Print spooler",
+        "Value": "Running",
+        "Status": "OK",
+        "Rule": "Service stopped",
+        "NextStep": "Print a test page and confirm the original document reaches the intended printer.",
+        "Context": "A stopped spooler can block local printing. Some devices intentionally disable it.",
+        "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+        "Reading": true
+      },
+      {
+        "Key": "adapterUp",
+        "Group": "Connectivity",
+        "Check": "Physical link",
+        "Value": "Up",
+        "Status": "OK",
+        "Rule": "No physical link up",
+        "NextStep": "Confirm the expected interface has a link, then retry the affected application.",
+        "Context": "An active adapter does not guarantee internet access. A VM may have no physical adapter.",
+        "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+        "Reading": true
+      },
+      {
+        "Key": "cpuPercent",
+        "Group": "Performance",
+        "Check": "CPU load",
+        "Value": "22%",
+        "Status": "OK",
+        "Rule": "90% or higher",
+        "NextStep": "Repeat the task and compare responsiveness over time.",
+        "Context": "This is a short sample averaged across processors. A spike can be normal.",
+        "Verify": "Repeat the task and compare responsiveness over time.",
+        "Reading": 22
+      },
+      {
+        "Key": "defaultRoute",
+        "Group": "Connectivity",
+        "Check": "Default route",
+        "Value": "Present",
+        "Status": "OK",
+        "Rule": "No default route",
+        "NextStep": "Confirm the expected route and retry the original service.",
+        "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+        "Verify": "Confirm the expected route and retry the original service.",
+        "Reading": true
+      },
+      {
+        "Key": "dnsConfigured",
+        "Group": "Connectivity",
+        "Check": "DNS servers",
+        "Value": "Configured",
+        "Status": "OK",
+        "Rule": "No server address reported across active adapters",
+        "NextStep": "Check the intended application by name and confirm normal access.",
+        "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+        "Verify": "Check the intended application by name and confirm normal access.",
+        "Reading": true
+      },
+      {
+        "Key": "batteryCapacity",
+        "Group": "Hardware",
+        "Check": "Battery capacity",
+        "Value": "93%",
+        "Status": "OK",
+        "Rule": "Below 80% of design",
+        "NextStep": "Compare observed battery life with normal usage.",
+        "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+        "Verify": "Compare observed battery life with normal usage.",
+        "Reading": 93
+      },
+      {
+        "Key": "lastUpdateSucceeded",
+        "Group": "Windows",
+        "Check": "Last update result",
+        "Value": "Succeeded",
+        "Status": "OK",
+        "Rule": "Installation incomplete",
+        "NextStep": "Confirm the relevant update completed successfully.",
+        "Context": "Latest installation in up to 50 local history entries. A successful installation does not establish that Windows is fully patched.",
+        "Verify": "Confirm the relevant update completed successfully.",
+        "Reading": true
+      },
+      {
+        "Key": "restartPending",
+        "Group": "Windows",
+        "Check": "Restart pending",
+        "Value": "No",
+        "Status": "OK",
+        "Rule": "Update restart requested",
+        "NextStep": "Repeat the check after the approved restart.",
+        "Context": "Windows Update can request a restart. Other installers may track restarts separately.",
+        "Verify": "Repeat the check after the approved restart.",
+        "Reading": false
+      },
+      {
+        "Key": "drivesHealthy",
+        "Group": "Hardware",
+        "Check": "Drive health",
+        "Value": "Healthy",
+        "Status": "OK",
+        "Rule": "Warning or unhealthy",
+        "NextStep": "Confirm the individual drive status with an approved storage tool.",
+        "Context": "Summarizes physical disk health reported by Windows. This does not guarantee a drive will keep working.",
+        "Verify": "Confirm the individual drive status with an approved storage tool.",
+        "Reading": true
+      },
+      {
+        "Key": "queuedJobs",
+        "Group": "Printing",
+        "Check": "Print queue",
+        "Value": "0 jobs",
+        "Status": "OK",
+        "Rule": "Five or more jobs",
+        "NextStep": "Confirm the requested page printed.",
+        "Context": "Aggregate number of jobs. A busy queue is not necessarily stuck. Job names and contents are never read.",
+        "Verify": "Confirm the requested page printed.",
+        "Reading": 0
+      },
+      {
+        "Key": "unexpectedShutdowns",
+        "Group": "Windows",
+        "Check": "Unexpected shutdowns",
+        "Value": "0 / 7d",
+        "Status": "OK",
+        "Rule": "One or more in 7 days",
+        "NextStep": "Check for new occurrences after normal use.",
+        "Context": "Count of EventLog 6008 entries in the last seven days of the available System log. The count does not identify a cause.",
+        "Verify": "Check for new occurrences after normal use.",
+        "Reading": 0
+      },
+      {
+        "Key": "osBuild",
+        "Group": "Windows",
+        "Check": "Windows build",
+        "Value": "26100",
+        "Status": "Info",
+        "Rule": "Reference only",
+        "NextStep": "Match the build with your approved version list.",
+        "Context": "Operating system build number from Windows. No device identifiers are included.",
+        "Verify": "Match the build with your approved version list.",
+        "Reading": 26100
+      }
+    ],
+    "details": {
+      "cpu": "Sample 6-core processor",
+      "cores": 6,
+      "threads": 12,
+      "ram": 16,
+      "disks": [
+        [
+          476,
+          "Healthy",
+          36
+        ]
+      ],
+      "startup": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "diskEvents": 0,
+      "appEvents": 0,
+      "slowStarts": 0
+    }
+  }
+]

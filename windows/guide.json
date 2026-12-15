@@ -1,0 +1,137 @@
+[
+  {
+    "Key": "diskFreePercent",
+    "Group": "Performance",
+    "Check": "System disk free",
+    "Rule": "Below 15% free",
+    "Context": "Low space can interrupt updates and temporary writes. It is only one possible cause of slowness.",
+    "Verify": "Recheck free space and repeat the slow task.",
+    "Action": "Review storage usage with the user. Confirm what can be archived before removing anything."
+  },
+  {
+    "Key": "memoryFreePercent",
+    "Group": "Performance",
+    "Check": "Physical memory free",
+    "Rule": "Below 10% free",
+    "Context": "One reading cannot distinguish a brief spike from sustained pressure.",
+    "Verify": "Repeat the workload and check responsiveness.",
+    "Action": "Watch memory use in Task Manager while the user repeats the slow task."
+  },
+  {
+    "Key": "uptimeDays",
+    "Group": "Performance",
+    "Check": "Uptime",
+    "Rule": "14 days or more",
+    "Context": "Long uptime alone is not a fault. Fast startup can also affect reported uptime.",
+    "Verify": "Confirm the last full restart and ask whether symptoms persist.",
+    "Action": "Ask whether work is saved and whether a scheduled restart is appropriate."
+  },
+  {
+    "Key": "spoolerRunning",
+    "Group": "Printing",
+    "Check": "Print spooler",
+    "Rule": "Service stopped",
+    "Context": "A stopped spooler can block local printing. Some devices intentionally disable it.",
+    "Verify": "Print a test page and confirm the original document reaches the intended printer.",
+    "Action": "Confirm this device should print. Check the service state and any applicable policy before considering a restart."
+  },
+  {
+    "Key": "adapterUp",
+    "Group": "Connectivity",
+    "Check": "Physical link",
+    "Rule": "No physical link up",
+    "Context": "An active adapter does not guarantee internet access. A VM may have no physical adapter.",
+    "Verify": "Confirm the expected interface has a link, then retry the affected application.",
+    "Action": "Confirm whether Wi-Fi, Ethernet or a virtual connection is expected. Check that connection first."
+  },
+  {
+    "Key": "cpuPercent",
+    "Group": "Performance",
+    "Check": "CPU load",
+    "Rule": "90% or higher",
+    "Context": "This is a short sample averaged across processors. A spike can be normal.",
+    "Verify": "Repeat the task and compare responsiveness over time.",
+    "Action": "Observe CPU load during the reported issue and identify sustained demand in Task Manager."
+  },
+  {
+    "Key": "defaultRoute",
+    "Group": "Connectivity",
+    "Check": "Default route",
+    "Rule": "No default route",
+    "Context": "A route entry does not establish reachability. Some isolated networks have no default route.",
+    "Verify": "Confirm the expected route and retry the original service.",
+    "Action": "Check the expected network and VPN connection before interpreting routing configuration."
+  },
+  {
+    "Key": "dnsConfigured",
+    "Group": "Connectivity",
+    "Check": "DNS servers",
+    "Rule": "No server address reported across active adapters",
+    "Context": "Configured server addresses do not prove successful name resolution. No DNS request is sent.",
+    "Verify": "Check the intended application by name and confirm normal access.",
+    "Action": "Review DNS configuration for the intended connection. Confirm whether a VPN is required."
+  },
+  {
+    "Key": "batteryCapacity",
+    "Group": "Hardware",
+    "Check": "Battery capacity",
+    "Rule": "Below 80% of design",
+    "Context": "Lowest full-charge capacity relative to design capacity. This is not the current charge. Desktops may lack a battery.",
+    "Verify": "Compare observed battery life with normal usage.",
+    "Action": "Ask about actual runtime on battery and review the manufacturer battery report."
+  },
+  {
+    "Key": "lastUpdateSucceeded",
+    "Group": "Windows",
+    "Check": "Last update result",
+    "Rule": "Installation incomplete",
+    "Context": "Latest installation in up to 50 local history entries. A successful installation does not establish that Windows is fully patched.",
+    "Verify": "Confirm the relevant update completed successfully.",
+    "Action": "Review the update result and its date in Windows Update history."
+  },
+  {
+    "Key": "restartPending",
+    "Group": "Windows",
+    "Check": "Restart pending",
+    "Rule": "Update restart requested",
+    "Context": "Windows Update can request a restart. Other installers may track restarts separately.",
+    "Verify": "Repeat the check after the approved restart.",
+    "Action": "Confirm users have saved their work and agree on an appropriate maintenance window."
+  },
+  {
+    "Key": "drivesHealthy",
+    "Group": "Hardware",
+    "Check": "Drive health",
+    "Rule": "Warning or unhealthy",
+    "Context": "Summarizes physical disk health reported by Windows. This does not guarantee a drive will keep working.",
+    "Verify": "Confirm the individual drive status with an approved storage tool.",
+    "Action": "Check backup availability and escalate a storage warning before attempting changes."
+  },
+  {
+    "Key": "queuedJobs",
+    "Group": "Printing",
+    "Check": "Print queue",
+    "Rule": "Five or more jobs",
+    "Context": "Aggregate number of jobs. A busy queue is not necessarily stuck. Job names and contents are never read.",
+    "Verify": "Confirm the requested page printed.",
+    "Action": "Confirm the expected printer and whether the queue is moving."
+  },
+  {
+    "Key": "unexpectedShutdowns",
+    "Group": "Windows",
+    "Check": "Unexpected shutdowns",
+    "Rule": "One or more in 7 days",
+    "Context": "Count of EventLog 6008 entries in the last seven days of the available System log. The count does not identify a cause.",
+    "Verify": "Check for new occurrences after normal use.",
+    "Action": "Ask about power interruptions and correlate incident times with the reported symptoms."
+  },
+  {
+    "Key": "osBuild",
+    "Group": "Windows",
+    "Check": "Windows build",
+    "Rule": "Reference only",
+    "Context": "Operating system build number from Windows. No device identifiers are included.",
+    "Verify": "Match the build with your approved version list.",
+    "Action": "Match the build with your approved version list."
+  }
+]
