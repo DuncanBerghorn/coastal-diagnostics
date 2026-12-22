@@ -1,6 +1,6 @@
 # Coastal Diagnostics
 
-[![Desktop tests](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml) · [Release notes](CHANGELOG.md) · [Packages and checksums](https://github.com/DuncanBerghorn/coastal-diagnostics/releases/tag/v4.1.0)
+[![Desktop tests](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/DuncanBerghorn/coastal-diagnostics/actions/workflows/tests.yml) · [Release notes](CHANGELOG.md) · [Packages and checksums](https://github.com/DuncanBerghorn/coastal-diagnostics/releases/tag/v4.2.0)
 
 I built Coastal Diagnostics to keep the first scan, my troubleshooting notes and the retest together in one support ticket. When someone says their computer is slow and they can’t print, I want a record of what changed for each problem.
 
@@ -51,13 +51,28 @@ Both desktop editions use Python 3.12, PySide6, SQLite and ReportLab. The five s
 
 | Platform | Evidence and limits |
 | --- | --- |
-| [Windows](windows/) | Live scan and 36 unit tests. Includes update history, Windows events and drive readings where supported. Service actions require confirmation. |
-| [Linux](unix/) | Six tests and a live Ubuntu 24.04 run under WSL2. Of 15 checks, 13 returned values. Both printing checks were unavailable without a local CUPS service. |
-| [macOS preview](unix/) | Six tests on a macOS GitHub runner, including a parser test with simulated readings. The Apple silicon package still needs installation and live hardware testing on a physical Mac. |
+| [Windows](windows/) | 54 automated tests and 21 additional checks of setup, removal and reinstall. The packaged app returned all 15 readings on the Windows test machine. Both downloads are unsigned. |
+| [Linux](unix/) | 32 tests on Ubuntu under WSL. I tested both history choices on fresh installations and checked that an exported document survived. |
+| [macOS preview](unix/) | Apple silicon, macOS 14 or later. I verified the bundle and simulated both uninstall choices on Linux. The app is unsigned and unnotarized. Installation, hardware readings and removal still need testing on a physical Mac. |
+
+## Uninstalling after a support visit
+
+I wanted to be able to leave a computer without leaving a copy of my ticket notes behind. In the desktop app, finish any running checks, save your work and select **Uninstall** in the sidebar. The review shows where the app and history live.
+
+- **Keep my history** is the default. Use it if you plan to reinstall. Keep your passphrase on Mac and Linux.
+- **Also erase my local history** deletes the recognized scans, tickets, notes and recovery copies shared by versions on this account. Check the acknowledgement and choose **Erase and uninstall**. This is permanent.
+
+![Uninstall review with the optional erase choice selected and example Windows paths](uninstall.png)
+
+Exported PDFs, personal documents, downloaded installers and operating system records stay on the computer. Review any files the app couldn’t verify or remove. Older Linux and Mac 4.1 runtimes have no file receipt, so they stay in place.
+
+On Windows you can also open `Uninstall.exe` next to `Coastal.exe`. On Mac and Linux, you can open the review from the passphrase screen. The packaged desktop preview can uninstall the real app. The browser demo only uses fictional data.
+
+[Release checks](TEST-RESULTS.md) · [Windows removal](windows/WindowsRemoval.cs) · [Linux and macOS removal](unix/removal.py) · [Package checksums](SHA256SUMS.txt)
 
 ## Run the source
 
-From the repository root, choose the commands for your platform. The downloads on my portfolio include separate launchers. The commands below run the desktop source directly.
+From the repository root, choose the commands for your platform. The downloads on my portfolio include separate launchers. The commands below run the desktop source directly. Uninstall requires a packaged copy. See [packaging notes](PACKAGING.md) for build inputs.
 
 **Windows · PowerShell**
 

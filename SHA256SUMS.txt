@@ -1,4 +1,4 @@
-b3176c46bcbaf04e272f7aff77b60408e34bf5d226471c6361c6a0b4d9cfb839  Coastal-Setup-4.1.0.exe
-4809a8acf7cffa9af85b487e9c32817cb4566f5c2c0f348bd568cbe99a222db2  Coastal-Diagnostics-4.1.0-Windows.zip
-dbce06363f482113f017af1e7385a9d8c0edd6a7c01ecf8aa430a9bb72cec281  Coastal-Diagnostics-4.1.0-Linux-x86_64.tar.gz
-0ee4a481fe92b57cd2d8d1fa98fdb2ea5d3d2dae64475c5e90f298758f66e15b  Coastal-Diagnostics-4.1.0-macOS-arm64.zip
+b5a06a62a4e02ca6a7e5e55fbe214032d34053368fa63d2c9e4f1daedca51d2b  Coastal-Diagnostics-4.2.0-Linux-x86_64.tar.gz
+f3460aeb211020ca084e79451d6fdd1c2f18fe0f9a9fcd071823fae61c798acd  Coastal-Diagnostics-4.2.0-macOS-arm64.zip
+082e6f16767770123baf8b774b0dd181285d8eac46d2539095a00eacdc8d125e  Coastal-Diagnostics-4.2.0-Windows.zip
+435b4b0d723043631a15a037ddf9e53197141227d8eefe826b27152ea1122674  Coastal-Setup-4.2.0.exe
