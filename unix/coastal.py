@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import psutil
+import uninstall_ui
 from actions import launch_settings, unlock
 from core import CAT, ROOT, STAGES, VERSION, live, stamp
 from insights import changes, connection, detail_sections, next_connection, summarize
@@ -266,6 +267,7 @@ class Desk(QMainWindow):
         self.preview = preview
         self.light = True
         self.job = None
+        self.uninstall_choice = None
         self.tid = None
         self.setMinimumSize(960, 640)
         self.resize(1260, 840)
@@ -307,6 +309,8 @@ class Desk(QMainWindow):
         side.addStretch()
         self.toggle = decorate(button("   Dark mode", self.switch, "nav"), "moon")
         side.addWidget(self.toggle)
+        self.uninstall = uninstall_ui.sidebar_button(self)
+        side.addWidget(self.uninstall)
         art = label()
         art.setPixmap(shoreline())
         side.addWidget(art)
@@ -1065,6 +1069,8 @@ class Desk(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    if "--uninstall" in sys.argv:
+        return uninstall_ui.standalone()
     preview = False
     os.umask(0o077)
     app.setApplicationName("Coastal Diagnostics")
@@ -1139,10 +1145,7 @@ def main():
     area = app.primaryScreen().availableGeometry()
     window.resize(min(1210, area.width() - 20), min(790, area.height() - 50))
     window.show()
-    try:
-        return app.exec()
-    finally:
-        db.close()
+    return uninstall_ui.run_session(app, window, db)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "4.1.0"
+VERSION = "4.2.0"
 from system_readings import MAC, MONITOR, VOLUME
 
 EXAMPLES = []

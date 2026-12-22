@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from PySide6.QtCore import QProcess
-from PySide6.QtWidgets import QInputDialog, QLineEdit, QMessageBox
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QInputDialog, QLineEdit, QMessageBox
 from system_readings import DATA, MAC
 from vault import Vault
 
@@ -39,13 +39,34 @@ def launch_settings(area):
 
 
 def unlock():
+    from removal import reserve
+
+    reserve()
     DATA.mkdir(parents=True, exist_ok=True, mode=0o700)
     folder = DATA / "History"
     folder.mkdir(exist_ok=True, mode=0o700)
     new = not any((folder / f).exists() for f in ("history.vault", "previous.vault"))
 
     def get(prompt):
-        return QInputDialog.getText(None, "Coastal Diagnostics", prompt, QLineEdit.Password)
+        dialog = QInputDialog()
+        dialog.setWindowTitle("Coastal Diagnostics")
+        dialog.setLabelText(prompt)
+        dialog.setTextEchoMode(QLineEdit.Password)
+        dialog.setOkButtonText("Continue")
+        box = dialog.findChild(QDialogButtonBox)
+        if box:
+            def uninstall():
+                from uninstall_ui import standalone
+
+                dialog.reject()
+                standalone()
+
+            choice = box.addButton("Uninstall…", QDialogButtonBox.ActionRole)
+            choice.setAutoDefault(False)
+            choice.clicked.connect(uninstall)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            return dialog.textValue(), True
+        return "", False
 
     while True:
         secret, ok = get(
