@@ -40,7 +40,7 @@ def render(rows, date, ticket=None, sample=False):
         text(39, 675, "Captured   " + date, 10, muted)
         text(434, 675, "FICTIONAL SAMPLE" if sample else "PRIVATE   /   LOCAL PC", 9, teal, "bold")
         rect(38, 44, 536, 1, "#c1d7db")
-        text(38, 25, "Coastal Diagnostics    /    Windows support     •     v4.1.0", 9, muted)
+        text(38, 25, "Coastal Diagnostics    /    Windows support     •     v4.2.0", 9, muted)
         text(530, 25, "P.  %02d" % c.getPageNumber(), 9, muted, "bold")
 
     page("Diagnostic summary")

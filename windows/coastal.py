@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import psutil
+import uninstall_ui
 from core import (
     CAT,
     EXAMPLES,
@@ -290,6 +291,7 @@ class Desk(QMainWindow):
         self.preview = preview
         self.light = True
         self.job = None
+        self.uninstall_choice = None
         self.tid = None
         self.setMinimumSize(960, 640)
         self.resize(1260, 840)
@@ -331,6 +333,8 @@ class Desk(QMainWindow):
         side.addStretch()
         self.toggle = decorate(button("   Dark mode", self.switch, "nav"), "moon")
         side.addWidget(self.toggle)
+        self.uninstall = uninstall_ui.sidebar_button(self)
+        side.addWidget(self.uninstall)
         art = label()
         art.setPixmap(shoreline())
         side.addWidget(art)
@@ -417,7 +421,7 @@ class Desk(QMainWindow):
                 "No automatic changes. Windows settings and service actions require a separate click.",
             ][i]
             if not self.preview
-            else "Preview only. Sample tickets stay in this window. Windows changes are disabled."
+            else "Sample tickets stay in this window. Repairs are disabled. Uninstall affects the real app."
         )
 
     def info(self, s):
@@ -1134,6 +1138,8 @@ class Desk(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    if "--uninstall" in sys.argv:
+        return uninstall_ui.standalone()
     preview = "--preview" in sys.argv
     if "--self-test" in sys.argv:
         import tempfile
@@ -1230,7 +1236,7 @@ def main():
     area = app.primaryScreen().availableGeometry()
     window.resize(min(1210, area.width() - 20), min(790, area.height() - 50))
     window.show()
-    return app.exec()
+    return uninstall_ui.run_session(app, window, db)
 
 
 if __name__ == "__main__":

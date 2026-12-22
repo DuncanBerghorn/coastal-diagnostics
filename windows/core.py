@@ -9,7 +9,7 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "4.1.0"
+VERSION = "4.2.0"
 EXAMPLES = json.loads((ROOT / "examples.json").read_text("utf8"))
 CAT = json.loads((ROOT / "guide.json").read_text("utf8"))
 SYSTEM = os.environ.get("SystemDrive", "C:") + "\\"
